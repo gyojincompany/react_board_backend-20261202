@@ -1,7 +1,11 @@
 package com.gyojincompany.home.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
+import com.gyojincompany.home.entity.Board;
+import com.gyojincompany.home.entity.SiteUser;
 import com.gyojincompany.home.repository.BoardRepository;
 
 import lombok.RequiredArgsConstructor;
@@ -11,5 +15,39 @@ import lombok.RequiredArgsConstructor;
 public class BoardService {
 	
 	private final BoardRepository boardRepository;
+	
+	//전체 게시글 조회
+	public List<Board> getBoardList() {
+		return boardRepository.findAll();
+	}
+	
+	//특정 id의 게시글 조회
+	public Board getBoard(Long id) {
+		return boardRepository.findById(id).orElse(null);
+	}
+	
+	//특정 id의 게시글 삭제
+	public void boardDelete(Long id) {
+		boardRepository.deleteById(id);
+	}
+	
+	//글쓰기
+	public Board boardCreate(Board board, SiteUser user) {
+		board.setAuthor(user);
+		return boardRepository.save(board);
+	}
+	
+	//글수정
+	public Board boardUpdate(Long id, Board board, SiteUser user) {
+		Board oldBoard = boardRepository.findById(id).orElse(null);
+		if (oldBoard == null) {
+			return null;
+		}
+		
+		oldBoard.setTitle(board.getTitle());
+		oldBoard.setContent(board.getContent());
+		oldBoard.setAuthor(user);
+		return boardRepository.save(oldBoard);
+	}
 
 }

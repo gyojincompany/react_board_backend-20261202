@@ -1,0 +1,35 @@
+package com.gyojincompany.home.security;
+
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+import com.gyojincompany.home.entity.SiteUser;
+import com.gyojincompany.home.repository.UserRepository;
+
+import lombok.RequiredArgsConstructor;
+
+@Service
+@RequiredArgsConstructor
+public class UserSecurityService implements UserDetailsService{
+	
+	private final UserRepository userRepository;
+
+	@Override
+	public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+		
+		SiteUser user = userRepository.findByUsername(username);
+		if(user == null) {
+			return null;
+		}
+		
+		return User.withUsername(user.getUsername())
+				.password(user.getPassword())
+				.authorities("USER")
+				.build();
+	}
+	
+	
+}
