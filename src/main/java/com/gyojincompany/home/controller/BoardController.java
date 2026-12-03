@@ -74,18 +74,20 @@ public class BoardController {
 		)	
 	public Board boardCreate(@RequestBody Board board, Authentication auth) {
 		//현재 로그인 중인 유저의 username -> auth.getName()
-		SiteUser user = userService. getUserInfo(auth.getName());
+		SiteUser user = userService.getUserInfo(auth.getName());
+		System.out.println(user.getUsername());
 		return boardService.boardCreate(board, user);
 	}
 	
 	//글 수정 요청
 	@PutMapping("/{id}")
-	public ResponseEntity<?> updateBoard(@PathVariable("id") Long id, @RequestBody Board board,
+	public ResponseEntity<?> updateBoard(@PathVariable("id") Long id, 
+			@RequestBody Board board,
 			Authentication auth) {			
 		
-		boardService.boardUpdate(id, board, auth.getName());
+		Board updateBoard = boardService.boardUpdate(id, board);
 		
-		return ResponseEntity.ok(board);
+		return ResponseEntity.ok(updateBoard);
 	}
 	
 
