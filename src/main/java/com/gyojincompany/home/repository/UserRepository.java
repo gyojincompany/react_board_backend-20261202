@@ -9,5 +9,5 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<SiteUser, Long> {
 	//username으로 회원 정보 가져오기
-	SiteUser findByUsername(String username);
+	Optional<SiteUser> findByUsername(String username);
 }

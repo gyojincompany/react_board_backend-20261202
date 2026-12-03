@@ -1,5 +1,7 @@
 package com.gyojincompany.home.security;
 
+import java.util.List;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
@@ -8,6 +10,9 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -30,7 +35,10 @@ public class SecurityConfig {
 						"/api/auth/signup",
 						"/api/auth/login",
 						"/api/board",
-						"/api/board/**"
+						"/api/board/**",
+						"/swagger-ui/**",
+						"/v3/api/api-docs/**",
+						"/v3/api-docs/**"
 					).permitAll()
 					.anyRequest().authenticated() 
 					//위에 등록되어 있는 요청을 제외한 요청은 전부 로그인 인증받은 사용자만 접근 가능하게 설정 
@@ -54,6 +62,34 @@ public class SecurityConfig {
 			);
 		
 		return http.build();
+	}
+	
+	@Bean
+	public CorsConfigurationSource corsConfigurationSource() {
+
+	    CorsConfiguration configuration =
+	            new CorsConfiguration();
+
+	    configuration.setAllowedOrigins(
+	            List.of("http://localhost:3000")
+	    );
+
+	    configuration.setAllowedMethods(
+	            List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+	    );
+
+	    configuration.setAllowedHeaders(
+	            List.of("*")
+	    );
+
+	    configuration.setAllowCredentials(true);
+
+	    UrlBasedCorsConfigurationSource source =
+	            new UrlBasedCorsConfigurationSource();
+
+	    source.registerCorsConfiguration("/**", configuration);
+
+	    return source;
 	}
 
 }
