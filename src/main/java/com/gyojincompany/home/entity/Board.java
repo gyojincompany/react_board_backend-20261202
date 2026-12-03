@@ -21,6 +21,7 @@ public class Board {
 	
 	private String content;
 	
+	//글 작성자 회원 객체
 	@ManyToOne
 	private SiteUser author;
 

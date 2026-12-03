@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -75,6 +76,16 @@ public class BoardController {
 		//현재 로그인 중인 유저의 username -> auth.getName()
 		SiteUser user = userService. getUserInfo(auth.getName());
 		return boardService.boardCreate(board, user);
+	}
+	
+	//글 수정 요청
+	@PutMapping("/{id}")
+	public ResponseEntity<?> updateBoard(@PathVariable("id") Long id, @RequestBody Board board,
+			Authentication auth) {			
+		
+		boardService.boardUpdate(id, board, auth.getName());
+		
+		return ResponseEntity.ok(board);
 	}
 	
 
